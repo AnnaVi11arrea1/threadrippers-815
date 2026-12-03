@@ -159,6 +159,17 @@ a:hover { color: #8cecf6; }
 
 .hero-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
+.discord-community { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.discord-community .btn { flex: 1; }
+.discord-presence {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 0.85rem var(--mono); color: var(--muted); white-space: nowrap;
+}
+.discord-presence::before {
+  content: ""; width: 8px; height: 8px; flex-shrink: 0;
+  border-radius: 50%; background: #28c941;
+}
+
 .btn-discord { background: #5865f2; border-color: #5865f2; color: #fff; }
 .btn-discord:hover {
   background: #6d78f5; border-color: #6d78f5; color: #fff;

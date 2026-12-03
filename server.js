@@ -15,6 +15,7 @@ app.use((req, res, next) => {
   res.set({
     'Content-Security-Policy':
       "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; " +
+      "connect-src 'self' https://discord.com/api/guilds/1555398429797261472/widget.json; " +
       "frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',

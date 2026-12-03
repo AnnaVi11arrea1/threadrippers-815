@@ -30,3 +30,32 @@ if (term && !reduceMotion) {
   };
   setTimeout(typeCmd, 400);
 }
+
+const discordPresence = document.getElementById('discord-presence');
+if (discordPresence) {
+  const updateDiscordPresence = async () => {
+    try {
+      const response = await fetch('https://discord.com/api/guilds/1555398429797261472/widget.json', {
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) throw new Error('Discord widget unavailable');
+      const { presence_count: count, instant_invite: invite } = await response.json();
+      if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid online count');
+
+      discordPresence.textContent = `${count.toLocaleString()} ${count === 1 ? 'member' : 'members'} online`;
+      discordPresence.hidden = false;
+      if (typeof invite === 'string' && /^https:\/\/discord(?:\.gg\/|\.com\/invite\/)[A-Za-z0-9-]+$/.test(invite)) {
+        document.getElementById('discord-join').href = invite;
+      }
+    } catch {
+      discordPresence.hidden = true;
+    }
+  };
+
+  updateDiscordPresence();
+  setInterval(() => {
+    if (!document.hidden) updateDiscordPresence();
+  }, 60000);
+}
