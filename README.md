@@ -1,6 +1,6 @@
 # 815 ThreadRippers
 
-Website for the 815 ThreadRippers hackathon collective.
+Page for the Thread Rippers collective.
 
 It's a fully static site: plain HTML, CSS and JS in `public/`, with no build step, no database and no frontend framework.
 
