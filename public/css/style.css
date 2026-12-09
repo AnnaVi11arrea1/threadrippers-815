@@ -33,7 +33,7 @@ html { scroll-behavior: smooth; }
 }
 
 body {
-  margin: 0;
+  margin: 0 auto;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -51,7 +51,13 @@ body {
 main { flex: 1; }
 
 h1, h2, h3, .mono { font-family: var(--mono); letter-spacing: -0.01em; line-height: 1.2; }
-h1 { font-size: clamp(2rem, 5.5vw, 3.6rem); margin: 0 0 1rem; }
+h1 {
+  color: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--purple) 55%, var(--magenta));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(2rem, 5.5vw, 3.6rem); margin: 0 0 1rem; display:flex; justify-content: center;
+}
 h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin: 0 0 0.75rem; }
 h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
 p { margin: 0 0 1rem; }
@@ -122,15 +128,8 @@ a:hover { color: #8cecf6; }
 /* ---------- banner ---------- */
 .banner { padding: 24px 0 0; }
 .banner img {
-  display: block; width: 100%; height: auto;
+  display: block; width: 50%; height: auto;
   max-width: 960px; margin: 0 auto;
-  /* fade every edge into the page so the art has no visible box */
-  --fade-x: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  --fade-y: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: var(--fade-x), var(--fade-y);
-  -webkit-mask-composite: source-in;
-  mask-image: var(--fade-x), var(--fade-y);
-  mask-composite: intersect;
 }
 @media (max-width: 640px) {
   /* the logo text runs nearly edge to edge, so fade less on phones */
@@ -144,15 +143,10 @@ a:hover { color: #8cecf6; }
 
 .eyebrow {
   display: inline-block; margin-bottom: 18px;
-  font: 0.85rem var(--mono); color: var(--magenta);
-  padding: 4px 10px; border: 1px solid rgba(255, 79, 216, .35); border-radius: 999px;
+  font: 0.85rem var(--mono); color: var(--purple);
+  padding: 4px 10px; border: 1px solid rgba(79, 196, 255, 0.35); border-radius: 999px;
 }
-.hero h1 .hl {
-  color: var(--accent);
-  background: linear-gradient(90deg, var(--accent), var(--purple) 55%, var(--magenta));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+
 .lede { font-size: 1.18rem; color: var(--muted); max-width: 36ch; }
 .lede strong { color: var(--text); font-weight: 600; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
