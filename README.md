@@ -1,4 +1,4 @@
-# 815 ThreadRippers
+# 🦄 Thread Rippers 🐈‍⬛
 
 Page for the Thread Rippers collective.
 
